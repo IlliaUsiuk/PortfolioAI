@@ -1,0 +1,73 @@
+---
+slug: google-business
+title: Lead-Drop Alerts for Google Business Profiles
+description: The company gets leads from Google Business profiles in dozens of US cities. An automator on my team built alerts that catch a lead drop in a city within a week and open a task, plus alerts on names, phones, domains and reviews.
+metric: Lead drops caught in a week, not a month
+tools:
+- Python
+- PostgreSQL
+- Telegram Bot API
+- ClickUp API
+- RDAP
+icon: MapPin
+status: active
+kind: full
+role: 'Team lead: defined the alert logic from CRM history and wrote the handoff; an automator on my team built it.'
+period: Oct – Dec 2026, live
+readTime: 2
+highlights:
+- value: 84 / mo
+  label: lead-drop episodes in CRM history
+- value: ~90 / mo
+  label: good leads lost in long drops
+- value: 2,000+
+  label: foreign reviews cleaned out
+sections:
+- title: The problem
+  type: before
+  body: When a city's Google profile was suspended, renamed or lost ranking, leads quietly dropped and it showed up weeks later. Names, phones, sites and reviews were checked by hand.
+  screenshot: /cases/google-business/ai-problem.webp
+- title: How we found it
+  type: text
+  body: 'Marketing ranked lead drops a top priority. My script over CRM history counted drops, duration and lost leads. Rule: this week vs. the previous 4, alert at −20%.'
+  screenshot: /cases/google-business/ai-found.webp
+- title: What was built
+  type: process
+  screenshot: /cases/google-business/ai-pipeline.webp
+  steps:
+  - step: 1
+    label: Weekly check per city
+    desc: 'Built on marketing''s profiles hub: good leads vs the previous 4 weeks.'
+  - step: 2
+    label: Alert and ClickUp task
+    desc: A drop of 20%+ goes to Telegram and opens a task.
+  - step: 3
+    label: Profile alerts
+    desc: Name, phone, location, domain and SSL changes, plus new reviews.
+  - step: 4
+    label: Yelp and Nextdoor
+    desc: Same lead-drop logic on two more channels.
+  - step: 5
+    label: Company infrastructure
+    desc: Moved to the company's instance, with an API for the management dashboard.
+- title: Result
+  type: cards
+  screenshot: /cases/google-business/ai-result.webp
+  items:
+  - icon: Bell
+    title: −20% drop → alert within a week
+    desc: Next weekly check, not weeks later; each alert opens a task with an owner.
+  - icon: Filter
+    title: 2,000+ foreign reviews removed
+    desc: Out of 6,000+; the cause of ~40% false name alerts was fixed too.
+  - icon: Layers
+    title: 3 channels in one alert system
+    desc: Google, Yelp and Nextdoor lead drops, live since 23.11–01.12.
+  - icon: Target
+    title: ≈ $6,400 / month, estimated
+    desc: Assumes 30% of lost leads come back; measuring that is the next step.
+- title: Hiring for AI automation?
+  type: callout
+  body: I find where a business loses money, price the fix, build it and prove the effect in numbers.
+  cta: Contact me
+---

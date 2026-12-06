@@ -22,14 +22,14 @@ const syne = Unbounded({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://myaiway.com'),
-  title: 'Illia Usiuk — AI Specialist',
+  title: 'Illia Usiuk · AI Automation Engineer & Team Lead',
   description:
-    'AI Specialist with a design background. I build agents, automation workflows, and LLM pipelines — from prototype to team adoption.',
-  keywords: ['AI specialist', 'AI automation', 'n8n', 'Make', 'Claude API', 'LLM', 'no-code'],
+    'AI automation engineer and team lead. I find where a business loses money, price the fix, build it with LLMs and prove the effect in numbers.',
+  keywords: ['AI automation engineer', 'AI automation team lead', 'AI automation', 'Claude API', 'Python', 'SQL', 'LLM', 'n8n'],
   openGraph: {
-    title: 'Illia Usiuk — AI Specialist',
+    title: 'Illia Usiuk · AI Automation Engineer & Team Lead',
     description:
-      'AI Specialist with a design background. I build agents, automation workflows, and LLM pipelines — from prototype to team adoption.',
+      'AI automation engineer and team lead. I find where a business loses money, price the fix, build it with LLMs and prove the effect in numbers.',
     type: 'website',
     locale: 'en_US',
   },

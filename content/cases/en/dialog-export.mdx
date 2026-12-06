@@ -1,0 +1,75 @@
+---
+slug: dialog-export
+title: Client Dialog Export Core
+description: 'One timeline of every SMS and call with a client, by lead or deal ID, pulled consistently from a read-only CRM replica. It is the data layer the next automations are built on: QA checks, complaint reviews, master dialogs and a silent-lead agent.'
+metric: 0 ID mismatches on live verification
+tools:
+- Python
+- MariaDB
+- SQL
+- HTTP API
+- JavaScript
+icon: FileText
+status: active
+kind: full
+role: 'Automator: designed and built the whole core, from CLI and cohorts to viewer, QA layer and API.'
+period: Oct – Nov 2026
+readTime: 2
+highlights:
+- value: 8.16M
+  label: CRM events inventoried
+- value: '0'
+  label: ID mismatches on 6 live leads / 295 events
+- value: 19 s
+  label: 640 numbers / 21,750 events exported
+sections:
+- title: The problem
+  type: before
+  body: Dialogs were copied into Word by hand. An earlier tool reached about 70% accuracy and was abandoned. 21 planned dialog checks would each rebuild CRM extraction from scratch.
+  screenshot: /cases/dialog-export/ai-problem.webp
+- title: How I found it
+  type: text
+  body: 'Before coding I inventoried 8.16M CRM events. About half of call records since September had no text, but almost all were calls under 15 seconds: real transcript gaps are only 2–9 a day.'
+  screenshot: /cases/dialog-export/ai-found.webp
+- title: What I built
+  type: process
+  screenshot: /cases/dialog-export/ai-pipeline.webp
+  steps:
+  - step: 1
+    label: Consistent read-only snapshot
+    desc: Row counts checked inside the same snapshot.
+  - step: 2
+    label: Clean timeline
+    desc: Deduplicated, withheld content hidden, call outcome and client timezone.
+  - step: 3
+    label: Cohorts and masters feed
+    desc: Active, qualified, silent leads; each installer's threads merged with response times.
+  - step: 4
+    label: QA layer
+    desc: Python port of the QA rubric, 17 parity tests against the original.
+  - step: 5
+    label: Token HTTP API
+    desc: Per-client tokens, concurrency cap, no IDs or text in logs.
+- title: Result
+  type: cards
+  screenshot: /cases/dialog-export/ai-result.webp
+  screenshot2: /cases/dialog-export/viewer.png
+  caption: 'The local viewer on synthetic data: one lead''s timeline, filters and source warnings.'
+  items:
+  - icon: CheckCircle
+    title: 0 ID mismatches
+    desc: 6 live leads and 295 events, reconciled independently against the source.
+  - icon: Zap
+    title: 19 seconds for 21,750 events
+    desc: Covering 640 installer numbers in one export.
+  - icon: Clock
+    title: 500 of 500 timezones verified
+    desc: Internal comments matched the client's timezone.
+  - icon: Layers
+    title: 40-case blind test set built
+    desc: 'Plus the dataset for a teammate''s silent-lead agent: the core already feeds other work.'
+- title: Hiring for AI automation?
+  type: callout
+  body: I find where a business loses money, price the fix, build it and prove the effect in numbers.
+  cta: Contact me
+---

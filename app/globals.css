@@ -59,6 +59,31 @@
   --font-mono:    var(--font-geist-mono), monospace;
 }
 
+/* ─── Shimmer gradient border ─────────────────────────────────────────────── */
+@property --gradient-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes shimmer-border {
+  to { --gradient-angle: 360deg; }
+}
+
+.card-shimmer {
+  background: conic-gradient(
+    from var(--gradient-angle),
+    #6B4EFF 0%,
+    #00D4FF 25%,
+    #A855F7 50%,
+    #4E7FFF 75%,
+    #6B4EFF 100%
+  );
+  animation: shimmer-border 4s linear infinite;
+  padding: 1.5px;
+  border-radius: 13px;
+}
+
 /* ─── Keyframes ──────────────────────────────────────────────────────────── */
 @keyframes drift1 {
   0%   { transform: translate(0px, 0px); }

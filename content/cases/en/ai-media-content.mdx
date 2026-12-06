@@ -1,11 +1,12 @@
 ---
 slug: ai-media-content
 title: AI Creative Strategy System
-description: Raw idea → production-ready Creative Package. A 10-stage Python pipeline that researches, scores angles, writes scripts, builds image prompts, and generates images — with 2 QA gates and deterministic revision routing.
+description: A 10-stage AI content pipeline that turns a raw idea into a ready creative package. It researches the topic, generates and scores creative angles, writes script variants, creates image prompts, generates visuals, and checks quality through two QA gates.
 metric: Raw idea → Creative Package in minutes
-tools: ["Python", "Claude API", "OpenAI gpt-image-2", "FastAPI", "JSON Schema"]
+tools: ["Python", "FastAPI", "Claude API", "GPT Image", "JSON Schema"]
 icon: Clapperboard
 status: active
+readTime: 3
 highlights:
   - { value: "3-5 hrs → min", label: "manual content strategy compressed to one run" }
   - { value: "2 QA gates", label: "weighted scoring before and after image generation" }
@@ -18,7 +19,7 @@ features:
 sections:
   - title: "The problem"
     type: text
-    screenshot: "/cases/ai-media-content/workflowEN.png"
+    screenshot: "/cases/ai-media-content/WorkflowEng.png"
     body: "Creating content for video takes 3-5 hours per piece — not because the work is hard, but because it's fragmented. Researching angles in one tab. Writing scripts in another. Generating image prompts manually. Reviewing outputs against the original brief with no automated check. Each handoff between steps loses context. The result: production-ready content is slow to ship not because of creativity, but because of coordination."
 
   - title: "How it works"

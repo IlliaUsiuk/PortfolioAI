@@ -1,17 +1,15 @@
+import type React from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { compileMDX } from 'next-mdx-remote/rsc'
 import { getCaseBySlug, getActiveSlugs, estimateReadTime } from '@/lib/cases'
 import Link from 'next/link'
-import { ArrowLeft, BookOpen, CalendarDays, Trophy, Brain, Zap, Star, Target, Layers, Users, Database, Clock, MessageSquare, Search, Repeat, MessageCircle, Sparkles, Mail, Send, CheckCircle, RefreshCw, Globe, Shield, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, Zap, type LucideIcon } from 'lucide-react'
+import * as LucideIcons from 'lucide-react'
 import ScrollProgress from '@/components/ScrollProgress'
 import { cookies } from 'next/headers'
 
-const ICON_MAP: Record<string, LucideIcon> = {
-  BookOpen, CalendarDays, Trophy, Brain, Zap, Star, Target, Layers,
-  Users, Database, Clock, MessageSquare, Search, Repeat, MessageCircle, Sparkles,
-  Mail, Send, CheckCircle, RefreshCw, Globe, Shield,
-}
+const ICON_MAP = LucideIcons as unknown as Record<string, LucideIcon>
 
 interface Params { slug: string }
 
@@ -36,6 +34,28 @@ export async function generateMetadata(
   }
 }
 
+/* Generated infographic: full width, opens full size on tap (small text on phones). */
+function ZoomImg({ src, alt, hint }: { src: string; alt: string; hint: string }) {
+  return (
+    <a href={src} target="_blank" rel="noopener noreferrer" className="group block rounded-lg overflow-hidden border border-border-default relative">
+      <img src={src} alt={alt} className="w-full h-auto block" loading="lazy" />
+      <span className="md:hidden absolute bottom-2 right-2 text-[11px] px-2 py-1 rounded bg-black/70 text-text-secondary">{hint}</span>
+    </a>
+  )
+}
+
+function MaybeDetails({ on, label, children }: { on: boolean; label: string; children: React.ReactNode }) {
+  if (!on) return <>{children}</>
+  return (
+    <details className="mt-3 group/d">
+      <summary className="cursor-pointer select-none text-text-secondary text-sm hover:text-text-primary transition-colors list-none inline-flex items-center gap-1.5">
+        <span className="group-open/d:rotate-90 transition-transform">›</span>{label}
+      </summary>
+      <div className="mt-3">{children}</div>
+    </details>
+  )
+}
+
 export default async function CasePage({ params }: { params: Promise<Params> }) {
   const { slug } = await params
 
@@ -49,7 +69,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
   if (!data || data.frontmatter.status !== 'active') notFound()
 
   const { frontmatter: c, content } = data
-  const readTime = estimateReadTime(content)
+  const readTime = c.readTime ?? estimateReadTime(content)
 
   const hasSections = c.sections && c.sections.length > 0
 
@@ -59,11 +79,14 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
   }).then(r => r.content)
 
   const ui = {
-    back: isUK ? '← Всі кейси' : '← All cases',
+    back: isUK ? 'Всі кейси' : 'All cases',
     about: isUK ? 'Про цей кейс' : 'About this case',
     stack: isUK ? 'Стек' : 'Stack',
     read: isUK ? 'хв читання' : 'min read',
-    cta: isUK ? 'Схожа задача?' : 'Got a similar problem?',
+    cta: isUK ? 'Зв\'язатися' : 'Contact me',
+    role: isUK ? 'Моя роль' : 'My role',
+    details: isUK ? 'Деталі' : 'Details',
+    zoom: isUK ? 'Збільшити' : 'Tap to zoom',
   }
 
   return (
@@ -90,7 +113,15 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
               )}
               <h1 className="font-bold text-text-primary text-3xl md:text-4xl">{c.title}</h1>
             </div>
-            <p className="text-accent font-bold text-2xl md:text-3xl mb-8">{c.metric}</p>
+            <p className="text-accent font-bold text-2xl md:text-3xl mb-4">{c.metric}</p>
+            {(c.role || c.period) && (
+              <p className="text-text-secondary text-sm mb-8 leading-relaxed">
+                {c.role && (<><span className="text-text-disabled uppercase tracking-wider text-xs mr-2">{ui.role}</span>{c.role}</>)}
+                {c.role && c.period && <span className="text-text-disabled"> · </span>}
+                {c.period && <span className="text-text-disabled">{c.period}</span>}
+              </p>
+            )}
+            {!(c.role || c.period) && <div className="mb-4" />}
 
             {/* Highlights row */}
             {c.highlights && c.highlights.length > 0 && (
@@ -107,10 +138,30 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
             {/* Sections (card-driven narrative) */}
             {hasSections ? (
               <div className="flex flex-col gap-10">
-                {c.sections!.map((section, si) => (
+                {c.sections!.map((section, si) => {
+                  const isInfo = /\/ai-(problem|found|pipeline|result)(-uk)?\.webp$/.test(section.screenshot ?? '')
+                  const collapse = isInfo && ['cards', 'process', 'split'].includes(section.type)
+                  return (
                   <div key={si}>
                     {section.type !== 'callout' && (
                       <h2 className="text-text-primary font-semibold text-lg mb-4">{section.title}</h2>
+                    )}
+
+                    {collapse && <ZoomImg src={section.screenshot!} alt={section.title} hint={ui.zoom} />}
+
+                    {/* before: muted card with the old state */}
+                    {section.type === 'before' && (
+                      <div className="rounded-md border border-dashed border-border-default p-5">
+                        {section.body && <p className="text-text-secondary text-sm leading-relaxed">{section.body}</p>}
+                        {section.screenshot && (isInfo ? (
+                          <div className="mt-4"><ZoomImg src={section.screenshot} alt={section.title} hint={ui.zoom} /></div>
+                        ) : (
+                          <div className="mt-4 rounded-lg overflow-hidden border border-border-default opacity-90">
+                            <img src={section.screenshot} alt={section.title} className="w-full h-auto block" />
+                          </div>
+                        ))}
+                        {section.caption && <p className="text-text-disabled text-xs mt-2">{section.caption}</p>}
+                      </div>
                     )}
 
                     {/* text */}
@@ -122,6 +173,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
 
                     {/* cards */}
                     {section.type === 'cards' && (
+                      <MaybeDetails on={collapse} label={ui.details}>
                       <div className="grid sm:grid-cols-2 gap-3">
                         {section.items?.map((item, ii) => {
                           const Icon = ICON_MAP[item.icon] ?? Zap
@@ -138,10 +190,12 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
                           )
                         })}
                       </div>
+                      </MaybeDetails>
                     )}
 
                     {/* process timeline — vertical */}
                     {section.type === 'process' && section.steps && (
+                      <MaybeDetails on={collapse} label={ui.details}>
                       <div className="grid sm:grid-cols-2 gap-x-8 gap-y-0">
                         {section.steps.map((step, idx) => {
                           const isLast = idx === section.steps!.length - 1
@@ -166,10 +220,23 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
                           )
                         })}
                       </div>
+                      </MaybeDetails>
                     )}
 
                     {/* split: screenshot + numbered steps side by side */}
-                    {section.type === 'split' && section.steps && (
+                    {section.type === 'split' && section.steps && collapse && (
+                      <MaybeDetails on label={ui.details}>
+                        <div className="flex flex-col gap-2.5">
+                          {section.steps.map((step, idx) => (
+                            <div key={idx} className="rounded-md bg-bg-secondary border border-border-default p-3.5">
+                              <p className="text-text-primary font-semibold text-sm leading-tight">{step.step}. {step.label}</p>
+                              <p className="text-text-disabled text-xs mt-0.5 leading-snug">{step.desc}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </MaybeDetails>
+                    )}
+                    {section.type === 'split' && section.steps && !collapse && (
                       <div className="grid md:grid-cols-2 gap-5 items-start">
                         <div className="flex flex-col gap-2.5">
                           {section.steps.map((step, idx) => (
@@ -193,15 +260,20 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
                     )}
 
                     {/* screenshot(s) (non-split, non-callout sections) */}
-                    {section.screenshot && section.type !== 'split' && section.type !== 'callout' && (
+                    {section.screenshot && !collapse && section.type !== 'split' && section.type !== 'callout' && section.type !== 'before' && (isInfo ? (
+                      <div className="mt-4"><ZoomImg src={section.screenshot} alt={section.title} hint={ui.zoom} /></div>
+                    ) : (
                       <div className="mt-4 rounded-lg overflow-hidden border border-border-default">
                         <img src={section.screenshot} alt={section.title} className="w-full h-auto block" />
                       </div>
-                    )}
-                    {section.screenshot2 && section.type !== 'split' && section.type !== 'callout' && (
+                    ))}
+                    {section.screenshot2 && section.type !== 'split' && section.type !== 'callout' && section.type !== 'before' && (
                       <div className="mt-4 rounded-lg overflow-hidden border border-border-default">
                         <img src={section.screenshot2} alt={section.title} className="w-full h-auto block" />
                       </div>
+                    )}
+                    {section.caption && section.type !== 'before' && (
+                      <p className="text-text-disabled text-xs mt-2">{section.caption}</p>
                     )}
 
                     {/* callout */}
@@ -228,7 +300,8 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
                       </div>
                     )}
                   </div>
-                ))}
+                  )
+                })}
               </div>
             ) : (
               <div className="prose prose-invert prose-sm max-w-none

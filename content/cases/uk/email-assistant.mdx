@@ -1,11 +1,12 @@
 ---
 slug: email-assistant
 title: Email AI Assistant
-description: n8n-воркфлоу що читає вхідні листи, складає відповіді через GPT-4o і надсилає в Telegram на схвалення. Одне 'ok' — і лист відправлено. Пишеш правку — переробляє.
+description: n8n-автоматизація, яка читає пошту, формує відповіді через GPT-4o і надсилає в Telegram для підтвердження. 'ok' — відправляємо, правка — переписуємо. Нічого не йде без вас.
 metric: 5 хв → 30 сек на відповідь на лист
 tools: ["n8n", "GPT-4o", "OpenRouter", "Gmail API", "Telegram Bot"]
 icon: Mail
-status: active
+status: locked
+readTime: 2
 highlights:
   - { value: "5 хв → 30 сек", label: "на відповідь на лист" }
   - { value: "1 дотик", label: "підтвердити або переписати — нічого не йде без тебе" }

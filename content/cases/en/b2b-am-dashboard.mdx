@@ -1,0 +1,44 @@
+---
+slug: b2b-am-dashboard
+title: B2B Account Manager Dashboard
+description: 'Four new pages for the B2B sales head''s dashboard: sales by week, cold-calling results, reconciliation between cold calls and sales, and plan vs. actual per account manager.'
+metric: 21 cold-call ↔ sales mismatches found in 30 days
+tools:
+- React
+- TypeScript
+- Node.js
+- MariaDB
+- Google Sheets API
+icon: Briefcase
+status: active
+kind: mini
+role: 'Automator: built 4 pages on the B2B sales head''s dashboard from his spec.'
+period: Nov 2026, live
+readTime: 1
+sections:
+- title: The problem
+  type: before
+  body: No sales reps in the dashboard, cold-calling data spread across 3 tabs, handoffs never reconciled with sales, and monthly plans only.
+  screenshot: /cases/b2b-am-dashboard/ai-problem.webp
+- title: What was built
+  type: text
+  body: 'Four pages: Sales (week by week, open deals, losses), Colds, Reconciliation, and Accounts (plan vs. actual per account manager, with QA results), plus two new funnel columns.'
+  screenshot: /cases/b2b-am-dashboard/ai-pipeline.webp
+- title: Result
+  type: cards
+  screenshot: /cases/b2b-am-dashboard/ai-result.webp
+  items:
+  - icon: GitBranch
+    title: 21 mismatches in 30 days
+    desc: Handoffs with no project, leads still open in cold calling, or lost.
+  - icon: ListChecks
+    title: 337 leads with only overdue tasks
+    desc: Hidden backlog held by active managers, now visible.
+  - icon: Target
+    title: Weekly plan vs. actual
+    desc: Per account manager, so a miss shows in week 2, not at month end.
+- title: Hiring for AI automation?
+  type: callout
+  body: I find where a business loses money, price the fix, build it and prove the effect in numbers.
+  cta: Contact me
+---

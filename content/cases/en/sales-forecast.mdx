@@ -1,0 +1,75 @@
+---
+slug: sales-forecast
+title: Sales Forecast That Explains Its Own Misses
+description: I rebuilt and backtested the company's sales forecast on 12 months of CRM data, cut its error to the target, and added a monthly breakdown of why actuals drifted, delivered to team leads in Telegram.
+metric: Forecast error 11.5% → 7.4%
+tools:
+- Python
+- SQL
+- MariaDB
+- PostgreSQL
+- Telegram Bot API
+- Railway
+icon: TrendingUp
+status: active
+kind: full
+role: 'Automator: rebuilt the model on an existing engine, ran the backtests, built the drift monitor, report and bot.'
+period: Aug – Nov 2026, in production
+readTime: 3
+highlights:
+- value: 11.5% → 7.4%
+  label: error on approved sales, 12-month backtest
+- value: 7.7% → 4.1%
+  label: error on paid sales
+- value: '125'
+  label: commits, all mine
+sections:
+- title: The problem
+  type: before
+  body: 'The old engine: leads × conversion × average check. Over 12 months it missed by 11.5% on approved sales, 7.7% on paid, and nobody could say why.'
+  screenshot: /cases/sales-forecast/ai-problem.webp
+- title: How I found it
+  type: text
+  body: 'Management set the target: forecast error ≤ 8% on approved sales, ≤ 5–6% on paid. I tested every fix on months the model had not seen and reviewed it with an external ML consultant.'
+  screenshot: /cases/sales-forecast/ai-found.webp
+- title: What I built
+  type: process
+  screenshot: /cases/sales-forecast/ai-pipeline.webp
+  steps:
+  - step: 1
+    label: Backtest first
+    desc: Nested backtest on 12/30/43-month windows, 712 tests.
+  - step: 2
+    label: A ladder of fixes
+    desc: Each change kept only if it cut the error on unseen months.
+  - step: 3
+    label: Drift monitor
+    desc: Warns when live error leaves the backtest's normal range (P80 threshold).
+  - step: 4
+    label: Why actuals drifted
+    desc: 'Turns a miss into a cause: conversion, city mix or average check.'
+  - step: 5
+    label: Report and bot
+    desc: On the 1st, team leads approve or correct the plan in Telegram.
+- title: Result
+  type: cards
+  screenshot: /cases/sales-forecast/ai-result.webp
+  screenshot2: /cases/sales-forecast/result.svg
+  items:
+  - icon: Target
+    title: 11.5% → 7.4% error on approved sales
+    desc: Target was ≤ 8%; measured on a 12-month backtest.
+  - icon: TrendingUp
+    title: 7.7% → 4.1% error on paid sales
+    desc: Target was ≤ 5–6%; same 12-month backtest.
+  - icon: Search
+    title: '21 months of live data: main driver found'
+    desc: Lead-to-deal conversion explains most of the drift, ahead of check size and city mix.
+  - icon: AlertTriangle
+    title: 90-day unpaid queue flagged
+    desc: 'Fewer deals paid within the month: a business question, not a model one.'
+- title: Hiring for AI automation?
+  type: callout
+  body: I find where a business loses money, price the fix, build it and prove the effect in numbers.
+  cta: Contact me
+---

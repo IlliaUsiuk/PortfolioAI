@@ -65,11 +65,18 @@ export default function Hero() {
 
         {/* Headline */}
         <motion.h1 custom={0.2} variants={fade} initial="hidden" animate="visible"
-          className="font-display font-extrabold text-display-mobile md:text-display-tablet lg:text-display-desktop text-text-primary leading-[1.05] tracking-[-0.03em] mb-10"
+          className="font-display font-extrabold text-display-mobile md:text-display-tablet lg:text-display-desktop text-text-primary leading-[1.05] tracking-[-0.03em] mb-6"
         >
           {tr.line1}<br />
           <span className="text-accent">{tr.line2}</span>
         </motion.h1>
+
+        {/* Subtitle */}
+        <motion.p custom={0.25} variants={fade} initial="hidden" animate="visible"
+          className="text-text-secondary text-base md:text-lg max-w-2xl mb-10 leading-relaxed"
+        >
+          {tr.subtitle}
+        </motion.p>
 
         {/* CTAs */}
         <motion.div custom={0.3} variants={fade} initial="hidden" animate="visible"

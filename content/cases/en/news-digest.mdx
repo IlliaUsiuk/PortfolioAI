@@ -1,11 +1,12 @@
 ---
 slug: news-digest
 title: AI News Digest Bot
-description: Automated pipeline that monitors RSS feeds every 12 hours, scrapes full articles, ranks by importance with AI, and delivers a structured digest to Telegram and a full longread to email.
+description: An automated pipeline that monitors your RSS feeds twice a day, ranks articles by relevance with AI, and delivers a short digest to Telegram and a full longread to email.
 metric: From 50+ tabs to one digest — automatically, twice a day
 tools: ["n8n", "Claude", "Gemini", "ScrapingBee", "Airtable", "Telegram Bot"]
 icon: Newspaper
-status: active
+status: locked
+readTime: 3
 highlights:
   - { value: "12h", label: "fully automatic cycle, no manual input" }
   - { value: "2 formats", label: "Telegram digest + email longread" }
@@ -22,7 +23,7 @@ sections:
 
   - title: "How it works"
     type: split
-    screenshot: "/cases/news-digest/telegram-output.png"
+    screenshot: "/cases/news-digest/telegramENG.png"
     steps:
       - step: 1
         label: "Schedule fires every 12h"
@@ -62,7 +63,7 @@ sections:
 
   - title: "The payoff"
     type: cards
-    screenshot: "/cases/news-digest/email-output.png"
+    screenshot: "/cases/news-digest/email-outputEN.png"
     items:
       - icon: Clock
         title: "1-2 hours → 0 minutes daily"

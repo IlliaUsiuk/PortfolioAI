@@ -7,12 +7,11 @@ import { useLang } from '@/components/LangProvider'
 import { t } from '@/lib/i18n'
 
 const skills = {
-  'Automation': ['Make', 'Zapier', 'n8n', 'API integrations (no-code)', 'Webhooks', 'JSON'],
-  'AI / LLM': ['ChatGPT API', 'Claude API', 'Gemini', 'Prompt engineering', 'AI agents via n8n/Make'],
-  'Design': ['Figma', 'UX Research', 'Wireframing', 'Prototyping', 'Design Systems', 'Accessibility'],
-  'Data': ['Google Sheets', 'Airtable', 'CSV', 'Power BI', 'Process analytics'],
-  'Marketing': ['SEO', 'GEO (Generative Engine Optimization)', 'Email automation', 'HubSpot', 'AI-assisted content'],
-  'Approach': ['Systems thinking', 'Workflow design', 'MVP validation', 'Full cycle: discovery → production'],
+  'AI automation': ['LLM workflows', 'AI agents', 'Claude API', 'OpenAI API', 'Claude Code', 'Prompt engineering', 'RAG'],
+  'Code & data': ['Python', 'SQL', 'PostgreSQL', 'MariaDB', 'Node.js', 'REST APIs'],
+  'Workflow infrastructure': ['n8n', 'Make', 'Webhooks', 'Telegram Bot API', 'ClickUp API', 'Railway', 'Supabase', 'Qdrant'],
+  'Analytics': ['Dashboards', 'Forecasting', 'Google Sheets', 'Process analytics'],
+  'Product design': ['Figma', 'UX research', 'Prototyping', 'MVP validation'],
 }
 
 export default function AboutPage() {
@@ -32,13 +31,36 @@ export default function AboutPage() {
             <p className="text-accent text-xs font-medium tracking-widest uppercase mb-4">{tr.label}</p>
             <h1 className="font-bold text-text-primary text-3xl md:text-4xl mb-8">{tr.heading}</h1>
 
-            <p className="text-text-secondary leading-relaxed mb-10">{tr.intro}</p>
+            <p className="text-text-secondary leading-relaxed mb-4">{tr.intro}</p>
+            <p className="text-text-secondary leading-relaxed mb-10">{tr.intro2}</p>
 
             <section className="mb-10">
               <h2 className="font-semibold text-text-primary text-xl mb-4">{tr.what_heading}</h2>
               <p className="text-text-secondary leading-relaxed">{tr.what_body}</p>
             </section>
 
+            <section className="mb-10">
+              <h2 className="font-semibold text-text-primary text-xl mb-4">{tr.optimize_heading}</h2>
+              <div className="flex flex-wrap gap-2">
+                {tr.optimize_items.map((item) => (
+                  <span key={item} className="text-sm px-3 py-1.5 rounded-sm border border-border-active text-text-secondary">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </section>
+
+            <section className="mb-10">
+              <h2 className="font-semibold text-text-primary text-xl mb-6">{tr.why_heading}</h2>
+              <div className="flex flex-col gap-4">
+                {tr.why_items.map(({ title, body }) => (
+                  <div key={title} className="rounded-md bg-bg-secondary border border-border-default p-5">
+                    <p className="text-text-primary font-medium text-sm mb-2">{title}</p>
+                    <p className="text-text-secondary text-sm leading-relaxed">{body}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
 
             <section className="mb-10">
               <h2 className="font-semibold text-text-primary text-xl mb-6">{tr.how_heading}</h2>

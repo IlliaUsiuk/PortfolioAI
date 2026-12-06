@@ -1,11 +1,12 @@
 ---
 slug: email-assistant
 title: Email AI Assistant
-description: n8n workflow that reads incoming emails, drafts replies with GPT-4o, and sends them to Telegram for approval. One 'ok' sends it. Write a correction — it regenerates.
+description: An n8n automation that reads your emails, drafts replies with GPT-4o, and sends them to Telegram for approval. Write 'ok' to send, type a correction to regenerate — nothing goes out without you.
 metric: 5 min → 30 sec per email reply
 tools: ["n8n", "GPT-4o", "OpenRouter", "Gmail API", "Telegram Bot"]
 icon: Mail
-status: active
+status: locked
+readTime: 2
 highlights:
   - { value: "5 min → 30 sec", label: "per email reply" }
   - { value: "1 tap", label: "approve or rewrite — nothing sends without you" }

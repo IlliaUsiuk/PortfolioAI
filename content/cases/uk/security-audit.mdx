@@ -1,0 +1,44 @@
+---
+slug: security-audit
+title: Аудит безпеки внутрішніх AI-інструментів
+description: Перш ніж відкрити співробітникам внутрішні інструменти з доступом до даних компанії, я перевірив їх на приватність і безпеку і зупинив один запуск до виправлення знахідок.
+metric: NO-GO з 16 знахідками, з них 10 High
+tools:
+- Claude Code
+- gitleaks
+- semgrep
+- osv-scanner
+- GitHub Actions
+icon: ShieldAlert
+status: active
+kind: mini
+role: 'Автоматизатор: провів рев''ю з AI-агентом у режимі тільки читання і написав знахідки.'
+period: Вер – Лис 2026
+readTime: 1
+sections:
+- title: Проблема
+  type: before
+  body: Колеги швидко будували внутрішні AI-інструменти, зокрема MCP-сервер над даними компанії і HR-застосунок з персональними даними стажерів. Ніхто їх не перевіряв.
+  screenshot: /cases/security-audit/ai-problem-uk.webp
+- title: Що зробили
+  type: text
+  body: Рев'ю тільки на читання для MCP-хабу, HR-застосунку бонусів і HR API, кожне з вердиктом і списком виправлень, плюс пілотний скан усіх репозиторіїв на секрети й вразливі залежності.
+  screenshot: /cases/security-audit/ai-pipeline-uk.webp
+- title: Результат
+  type: cards
+  screenshot: /cases/security-audit/ai-result-uk.webp
+  items:
+  - icon: ShieldAlert
+    title: 'NO-GO: 16 знахідок'
+    desc: 'MCP-хаб: 10 High, 6 Medium, зокрема обхід приватності й персональні дані в логах.'
+  - icon: Lock
+    title: Дані стажерів захищено
+    desc: 'HR-застосунок: будь-хто без логіну ставав керівником HR; бази з персональними даними лежали в git.'
+  - icon: Code
+    title: Шлях до виправлення, а не звіт
+    desc: Кожна знахідка мала конкретне виправлення і повторне рев'ю.
+- title: Шукаєте AI-автоматизатора?
+  type: callout
+  body: Знаходжу, де бізнес втрачає гроші, рахую рішення, будую його і доводжу ефект цифрами.
+  cta: Зв'язатися
+---

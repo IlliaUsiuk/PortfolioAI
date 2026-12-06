@@ -1,0 +1,73 @@
+---
+slug: facebook-accounts
+title: Facebook Marketplace Lead Monitor
+description: An automator on my team rebuilt a bot that walks ~300 Marketplace profiles 14–15 times a day, turns every new buyer message into a lead card in Telegram and reminds managers until they react.
+metric: 'Leads with no reaction: 42% → 0%'
+tools:
+- Python
+- Octo Browser
+- Telegram Bot API
+- Windows VPS
+- Claude Code
+icon: ShieldCheck
+status: active
+kind: full
+role: 'Team lead: set the baseline and value card, prioritised and accepted the bot that an automator on my team built.'
+period: Oct – Nov 2026, live
+readTime: 2
+highlights:
+- value: 42% → 0%
+  label: leads with no manager reaction
+- value: 1,386 → 4,150
+  label: profile checks per day
+- value: 2.85% → 0.6%
+  label: failed checks
+sections:
+- title: The problem
+  type: before
+  body: Managers opened about 300 Marketplace profiles by hand, roughly 6 hours a day (estimate). The old checker made 1,386 checks a day, 2.85% failed. Messages were noticed hours late.
+  screenshot: /cases/facebook-accounts/ai-problem.webp
+- title: How we found it
+  type: text
+  body: The request came from the head of the Facebook direction. Before touching the code, the automator filled in a value card with my method. Three weeks of walk reports set the baseline.
+  screenshot: /cases/facebook-accounts/ai-found.webp
+- title: What was built
+  type: process
+  screenshot: /cases/facebook-accounts/ai-pipeline.webp
+  steps:
+  - step: 1
+    label: Took over an unstable checker
+    desc: Uncommitted server edits moved into a repo with tests.
+  - step: 2
+    label: Walk every tagged profile
+    desc: 14–15 walks a day across ~300 profiles, 10 threads.
+  - step: 3
+    label: Lead card in Telegram
+    desc: Every new buyer message becomes a card with status buttons.
+  - step: 4
+    label: Reminders
+    desc: Unanswered cards get a reminder, then a follow-up after 24 hours.
+  - step: 5
+    label: Warm-up and always-online pilot
+    desc: Night warm-up of test accounts; 30 profiles check chats every 4–7 minutes.
+- title: Result
+  type: cards
+  screenshot: /cases/facebook-accounts/ai-result.webp
+  items:
+  - icon: CheckCircle
+    title: 42% → 0% leads with no reaction
+    desc: 'Bot log: later 20–30 min delays were discipline, not tooling; now a 15-minute KPI.'
+  - icon: Activity
+    title: 1,386 → 4,150 checks a day
+    desc: 3,045 first, then 4,150 with 10 threads. Failures 2.85% → 0.6%.
+  - icon: Inbox
+    title: 2,302 leads in 4 weeks
+    desc: 'About 85 a day, 28.10–24.11. Median reaction: 6 minutes in the first weeks.'
+  - icon: Clock
+    title: ≈ $830 a month, estimated
+    desc: About 6 hours of manual checking a day replaced, net of server and support.
+- title: Hiring for AI automation?
+  type: callout
+  body: I find where a business loses money, price the fix, build it and prove the effect in numbers.
+  cta: Contact me
+---

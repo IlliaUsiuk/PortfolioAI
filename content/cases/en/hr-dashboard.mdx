@@ -1,0 +1,43 @@
+---
+slug: hr-dashboard
+title: HR Analytics Dashboard
+description: Hiring, attrition and probation metrics in one place, synced nightly from the ATS, so HR stops rebuilding reports by hand.
+metric: 'HR reporting: ~20 h/month by hand → automatic'
+tools:
+- Python
+- PostgreSQL
+- PeopleForce API
+- Claude MCP
+icon: Users
+status: active
+kind: mini
+role: 'Team lead: scoped it with HR, set the metric and accepted it; an automator on my team built it.'
+period: Oct – Nov 2026, live
+readTime: 1
+sections:
+- title: The problem
+  type: before
+  body: HR rebuilt reports by hand, about 20 hours a month (team baseline), from a spreadsheet showing 215 dismissals vs. 99 in the ATS.
+  screenshot: /cases/hr-dashboard/ai-problem.webp
+- title: What was built
+  type: text
+  body: A nightly ATS sync into Postgres (about 54,000 candidate moves and 293 employees on the first run), a hiring, attrition and probation dashboard, and questions through Claude.
+  screenshot: /cases/hr-dashboard/ai-pipeline.webp
+- title: Result
+  type: cards
+  screenshot: /cases/hr-dashboard/ai-result.webp
+  items:
+  - icon: Database
+    title: One source of truth
+    desc: Spreadsheet showed 215 dismissals, the ATS 99; reports now come from the ATS only.
+  - icon: Clock
+    title: ~20 h/month → automatic
+    desc: The manual reporting baseline is replaced by a nightly sync.
+  - icon: MessageSquare
+    title: Plain-language questions
+    desc: Via a Claude connector; the dashboard now lives on the shared platform.
+- title: Hiring for AI automation?
+  type: callout
+  body: I find where a business loses money, price the fix, build it and prove the effect in numbers.
+  cta: Contact me
+---

@@ -1,0 +1,73 @@
+---
+slug: sales-norms
+title: Sales Norms and Team Potential
+description: A norm for every seller, city and channel that accounts for how long the seller has worked, plus a 'potential' that shows how much the same leads would bring with an experienced team. The gap is the cost of team inexperience.
+metric: 'Cost of team inexperience: $22K in one month'
+tools:
+- Python
+- SQL
+- MariaDB
+- PostgreSQL
+- Telegram Bot API
+icon: Scale
+status: active
+kind: full
+role: 'Automator: turned the sales head''s methodology into a CRM model, shipped to the plan bot and management dashboard.'
+period: Nov 2026, in production
+readTime: 2
+highlights:
+- value: $22K
+  label: cost of inexperience in October
+- value: 72% → 86%
+  label: a new team's norm after the fix
+- value: 60%
+  label: of the shortfall in the top 10 city × channel cells
+sections:
+- title: The problem
+  type: before
+  body: The old norm counted only leads, not channel, city or seller. A new team carried $12–17K a month of norm from old leads but earned $0–2K from them.
+  screenshot: /cases/sales-norms/ai-problem.webp
+- title: How I found it
+  type: text
+  body: 'The sales head gave a method with four concepts: forecast, norm, potential, fact. I rebuilt each on CRM data; the department norm stayed the same to the cent, only the team split changed.'
+  screenshot: /cases/sales-norms/ai-found.webp
+- title: What I built
+  type: process
+  screenshot: /cases/sales-norms/ai-pipeline.webp
+  steps:
+  - step: 1
+    label: Norm
+    desc: Actual leads × city and channel norms, adjusted for seller tenure.
+  - step: 2
+    label: Potential
+    desc: The same leads with an experienced seller (12+ months).
+  - step: 3
+    label: Cost of inexperience
+    desc: 'Potential minus norm: what the team could sell from the same leads.'
+  - step: 4
+    label: Old-lead tail split fairly
+    desc: Sales from leads older than 3 months go to their owner.
+  - step: 5
+    label: Where we lost
+    desc: Dashboard tabs by team, seller, city × channel, big deals, 60-day cohort.
+- title: Result
+  type: cards
+  screenshot: /cases/sales-norms/ai-result.webp
+  items:
+  - icon: Scale
+    title: 72% → 86% of norm for a new team
+    desc: After the fair split in October; established teams moved by a few points.
+  - icon: DollarSign
+    title: $22K cost of inexperience
+    desc: Potential minus norm in one month, a number to plan training against.
+  - icon: PieChart
+    title: $44K above forecast
+    desc: $6K from leads, $21K from team work, $17K from big deals.
+  - icon: MapPin
+    title: 60% of the shortfall in 10 cells
+    desc: Top 10 city × channel cells; 11 cells below 85% two months running.
+- title: Hiring for AI automation?
+  type: callout
+  body: I find where a business loses money, price the fix, build it and prove the effect in numbers.
+  cta: Contact me
+---

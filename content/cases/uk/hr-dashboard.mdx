@@ -1,0 +1,43 @@
+---
+slug: hr-dashboard
+title: HR-дашборд аналітики
+description: Метрики найму, звільнень і випробувального терміну в одному місці, з нічною синхронізацією з ATS, щоб HR не збирав звіти вручну.
+metric: 'Звітність HR: ~20 год/міс вручну → автоматично'
+tools:
+- Python
+- PostgreSQL
+- PeopleForce API
+- Claude MCP
+icon: Users
+status: active
+kind: mini
+role: 'Тімлід: визначив обсяг з HR, поставив метрику і прийняв роботу; зробив автоматизатор з моєї команди.'
+period: Жов – Лис 2026, працює
+readTime: 1
+sections:
+- title: Проблема
+  type: before
+  body: HR збирав звіти вручну, близько 20 годин на місяць (базовий рівень команди), з таблиці, де 215 звільнень проти 99 в ATS.
+  screenshot: /cases/hr-dashboard/ai-problem-uk.webp
+- title: Що зробили
+  type: text
+  body: Нічна синхронізація ATS у Postgres (близько 54 000 рухів кандидатів і 293 працівники на першому прогоні), дашборд найму, звільнень і випробувального терміну та питання через Claude.
+  screenshot: /cases/hr-dashboard/ai-pipeline-uk.webp
+- title: Результат
+  type: cards
+  screenshot: /cases/hr-dashboard/ai-result-uk.webp
+  items:
+  - icon: Database
+    title: Одне джерело правди
+    desc: Таблиця показувала 215 звільнень, ATS 99; звіти тепер беруться тільки з ATS.
+  - icon: Clock
+    title: ~20 год/міс → автоматично
+    desc: Базовий рівень ручної звітності замінено нічною синхронізацією.
+  - icon: MessageSquare
+    title: Питання звичайною мовою
+    desc: HR робить запити через конектор Claude; дашборд тепер на спільній платформі.
+- title: Шукаєте AI-автоматизатора?
+  type: callout
+  body: Знаходжу, де бізнес втрачає гроші, рахую рішення, будую його і доводжу ефект цифрами.
+  cta: Зв'язатися
+---

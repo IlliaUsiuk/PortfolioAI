@@ -89,7 +89,7 @@ export default function Image() {
             fontSize: 22,
           }}
         >
-          Illia Usiuk · AI Automation Specialist
+          Illia Usiuk · AI Automation Engineer & Team Lead
         </div>
       </div>
     ),

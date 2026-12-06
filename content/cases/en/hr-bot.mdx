@@ -1,0 +1,44 @@
+---
+slug: hr-bot
+title: HR Hiring Alerts Bot
+description: 'A bot that checks every open vacancy each working morning and tells the HR chat where hiring is stuck: no responses, a candidate waiting too long, a slow hiring manager, an expiring job post.'
+metric: 'Stuck candidates who reached a hire: 4.4% → 7.1%'
+tools:
+- Python
+- PeopleForce API
+- Telegram Bot API
+- Google Sheets API
+- Railway
+icon: Bell
+status: active
+kind: mini
+role: 'Automator: built and measured it.'
+period: Jun – Oct 2026, live since July
+readTime: 1
+sections:
+- title: The problem
+  type: before
+  body: Recruiters spotted stuck hiring only in manual ATS checks across 14+ vacancies; in 28% of application-days a candidate sat over the limit.
+  screenshot: /cases/hr-bot/ai-problem.webp
+- title: What was built
+  type: text
+  body: 'Every working morning the bot reads the ATS and alerts the HR chat: no responses, stuck candidates, slow manager feedback, expiring posts on 3 job boards, hiring-plan deadlines.'
+  screenshot: /cases/hr-bot/ai-pipeline.webp
+- title: Result
+  type: cards
+  screenshot: /cases/hr-bot/ai-result.webp
+  items:
+  - icon: UserCheck
+    title: 4.4% → 7.1%
+    desc: Candidates past the stage limit who reached a hire (early signal, 13 hires).
+  - icon: Timer
+    title: 3.7 → 2.7 days
+    desc: Days over the limit for hired candidates.
+  - icon: Bell
+    title: Nothing slips
+    desc: Job-board expiries and plan deadlines are flagged in advance.
+- title: Hiring for AI automation?
+  type: callout
+  body: I find where a business loses money, price the fix, build it and prove the effect in numbers.
+  cta: Contact me
+---

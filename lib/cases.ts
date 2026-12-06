@@ -30,12 +30,13 @@ export interface CaseProcessStep {
 
 export interface CaseSection {
   title: string
-  type: 'text' | 'cards' | 'callout' | 'process' | 'split'
+  type: 'text' | 'cards' | 'callout' | 'process' | 'split' | 'before'
   body?: string
   cta?: string
   cta_href?: string
   screenshot?: string
   screenshot2?: string
+  caption?: string
   items?: CaseSectionItem[]
   steps?: CaseProcessStep[]
 }
@@ -48,6 +49,10 @@ export interface CaseFrontmatter {
   tools: string[]
   icon: string
   status: 'active' | 'locked'
+  kind?: 'full' | 'mini'
+  role?: string
+  period?: string
+  readTime?: number
   ogImage?: string
   logo?: string
   highlights?: CaseHighlight[]

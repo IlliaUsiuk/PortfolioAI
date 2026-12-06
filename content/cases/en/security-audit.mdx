@@ -1,0 +1,44 @@
+---
+slug: security-audit
+title: Security Reviews of Internal AI Tools
+description: Before internal tools with access to company data were opened to employees, I reviewed them for privacy and security and stopped one launch until the findings were fixed.
+metric: NO-GO with 16 findings, 10 of them High
+tools:
+- Claude Code
+- gitleaks
+- semgrep
+- osv-scanner
+- GitHub Actions
+icon: ShieldAlert
+status: active
+kind: mini
+role: 'Automator: ran read-only reviews with an AI agent and wrote the findings.'
+period: Sep – Nov 2026
+readTime: 1
+sections:
+- title: The problem
+  type: before
+  body: Colleagues built internal AI tools fast, including an MCP server over company data and an HR bonus app with trainee personal data. Nobody reviewed them.
+  screenshot: /cases/security-audit/ai-problem.webp
+- title: What was built
+  type: text
+  body: Read-only reviews of the MCP hub, HR bonus app and an HR API, each with a verdict and fix list, plus a piloted org-wide scan for secrets and vulnerable dependencies.
+  screenshot: /cases/security-audit/ai-pipeline.webp
+- title: Result
+  type: cards
+  screenshot: /cases/security-audit/ai-result.webp
+  items:
+  - icon: ShieldAlert
+    title: 'NO-GO: 16 findings'
+    desc: 'MCP hub: 10 High, 6 Medium, incl. privacy bypasses and personal data in logs.'
+  - icon: Lock
+    title: Trainee data protected
+    desc: 'HR app: anyone without a login became HR head; personal-data databases sat in git.'
+  - icon: Code
+    title: Fix path, not just a report
+    desc: Each finding came with a concrete fix and a re-review.
+- title: Hiring for AI automation?
+  type: callout
+  body: I find where a business loses money, price the fix, build it and prove the effect in numbers.
+  cta: Contact me
+---

@@ -1,0 +1,42 @@
+---
+slug: qa-insights
+title: QA Insights for Team Leads
+description: Rules that show a cold-call team lead which reps need help this week, and tickets that reach the right team lead automatically.
+metric: Every QA ticket now reaches the rep's team lead
+tools:
+- Node.js
+- PostgreSQL
+- Railway
+icon: Lightbulb
+status: active
+kind: mini
+role: 'Automator: designed the rules with the head of cold calls, backtested them and shipped them.'
+period: Nov 2026, live
+readTime: 1
+sections:
+- title: The problem
+  type: before
+  body: Team leads never opened 36 of 171 AI-written QA tickets, 19 open tickets had no team lead, and the main page took 30 seconds.
+  screenshot: /cases/qa-insights/ai-problem.webp
+- title: What was built
+  type: text
+  body: 'An ''Attention'' block: ''dropped'' (−20 points week over week) and ''no positive dynamics'' (3 weeks below the department); under 8 calls: ''not enough data''. Open tickets auto-assign to team leads.'
+  screenshot: /cases/qa-insights/ai-pipeline.webp
+- title: Result
+  type: cards
+  screenshot: /cases/qa-insights/ai-result.webp
+  items:
+  - icon: Search
+    title: 2,907 calls backtested
+    desc: 'Over 9 weeks: about 3 ''dropped'' signals a week, read as ''check'', not ''alarm''.'
+  - icon: Send
+    title: No orphan tickets
+    desc: Unassigned tickets go to the team lead from the rep's profile.
+  - icon: Zap
+    title: 30 s → 0.3 s
+    desc: Main page load time after the fix.
+- title: Hiring for AI automation?
+  type: callout
+  body: I find where a business loses money, price the fix, build it and prove the effect in numbers.
+  cta: Contact me
+---

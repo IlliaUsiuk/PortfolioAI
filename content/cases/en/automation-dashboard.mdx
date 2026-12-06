@@ -1,0 +1,71 @@
+---
+slug: automation-dashboard
+title: Automation ROI Dashboard
+description: 'One place where management sees every automation in the company: owner, status, value in money with how it was calculated, and AI spend. Repos sync from GitHub, access is approved in Telegram.'
+metric: 10 automations, 29 value items in one view
+tools:
+- Python
+- Flask
+- PostgreSQL
+- GitHub API
+- Telegram Bot API
+- Railway
+icon: LayoutDashboard
+status: active
+kind: full
+role: 'Automator: built the app and the value model; every automator on the team reports into it.'
+period: Aug – Nov 2026, live
+readTime: 2
+highlights:
+- value: '10'
+  label: automations tracked
+- value: ≈ $12.6K/mo
+  label: estimated effect, each item tagged
+- value: '147'
+  label: commits
+sections:
+- title: The problem
+  type: before
+  body: Automations lived in separate repos with no money benefit or payback counted. A test idea's '10 hours a month' was summed with live work. Nobody saw what paid off.
+  screenshot: /cases/automation-dashboard/ai-problem.webp
+- title: How I found it
+  type: text
+  body: 'I audited what management needs: what is live, what it is worth, what it costs. One value model for all: hours, avoided losses, extra income minus run cost; every number tagged estimate, confirmed or measured.'
+  screenshot: /cases/automation-dashboard/ai-found.webp
+- title: What I built
+  type: process
+  screenshot: /cases/automation-dashboard/ai-pipeline.webp
+  steps:
+  - step: 1
+    label: GitHub org sync
+    desc: Repos with standard files become cards; the top contributor is the owner.
+  - step: 2
+    label: Value page
+    desc: Each automation's value items, with formula and evidence level.
+  - step: 3
+    label: AI cost
+    desc: Daily AI spend per automation, with budget alerts.
+  - step: 4
+    label: Access via Telegram
+    desc: An admin approves every registration in Telegram.
+  - step: 5
+    label: Integration API
+    desc: Read-only JSON API feeding the management dashboard.
+- title: Result
+  type: cards
+  screenshot: /cases/automation-dashboard/ai-result.webp
+  items:
+  - icon: Layers
+    title: 10 automations, 29 value items
+    desc: Live and planned in one view; new repos from the template appear automatically.
+  - icon: Calculator
+    title: ≈ $12.6K a month, estimated effect
+    desc: Every item marked as an estimate until measured.
+  - icon: Wallet
+    title: ≈ $324 of AI and hosting
+    desc: October spend, shown next to the value it buys.
+- title: Hiring for AI automation?
+  type: callout
+  body: I find where a business loses money, price the fix, build it and prove the effect in numbers.
+  cta: Contact me
+---

@@ -1,0 +1,78 @@
+---
+slug: automation-team
+title: Building an AI Automation Function
+description: 'How I turned chat requests into a pipeline for a team of 5 automators: brief with the department head, money estimate, priority, build, before/after measurement and a monthly plan vs. actual per person.'
+metric: 123 automation ideas mapped, 105 priced in money
+tools:
+- Claude Code
+- Claude skills
+- Python
+- CRM SQL
+- Google Sheets API
+- ClickUp API
+icon: Users
+status: active
+kind: full
+role: 'Team lead: designed the process, interviewed department heads, priced every candidate; I hire and run the team.'
+period: Sep 2026 – present
+readTime: 3
+highlights:
+- value: '123'
+  label: automation candidates in 8 departments
+- value: ≈ $39K/mo
+  label: estimated effect of the top-5 packages
+- value: '13'
+  label: Claude skills in the team pool
+sections:
+- title: The problem
+  type: before
+  body: Department heads sent tasks straight to automators in chats. Nobody priced a task, measured the process before building, or could say at month-end what each automation gave.
+  screenshot: /cases/automation-team/ai-problem.webp
+- title: How I found it
+  type: text
+  body: 'I started from the business, not the backlog: process docs, CRM, department heads. Every idea went into one 40-column sheet with $ effect, cost and metric. Priority: effect × confidence ÷ effort (COO''s method).'
+  screenshot: /cases/automation-team/ai-found.webp
+  screenshot2: /cases/automation-team/method.png
+  caption: 'Bottom: two slides of the measurement method I taught the team (in Ukrainian, the team''s working language).'
+- title: What I built
+  type: process
+  screenshot: /cases/automation-team/ai-pipeline.webp
+  steps:
+  - step: 1
+    label: Brief with the department head
+    desc: A Claude skill runs the intake; briefs without numbers go back.
+  - step: 2
+    label: Money estimate and priority
+    desc: Every request priced before building; 80% main task, 20% support.
+  - step: 3
+    label: Build from one template
+    desc: A second skill bootstraps the repo with docs, pipeline and ROI files.
+  - step: 4
+    label: Measure before and after
+    desc: One method for everyone, taught 23.10, in the dashboard since 09.11.
+  - step: 5
+    label: Monthly plan vs. actual
+    desc: 'COO report. Lesson: plan outran adoption; deadlines now set after the brief.'
+- title: Result
+  type: cards
+  screenshot: /cases/automation-team/ai-result.webp
+  screenshot2: /cases/automation-team/plan.png
+  caption: 'Bottom: team plan for Q4 by task and week. Names and $ estimates are blurred.'
+  items:
+  - icon: Layers
+    title: 123 candidates, 105 priced
+    desc: 8 departments; overlaps merged into packages, top 5 worth ≈ $39K a month (estimate).
+  - icon: Target
+    title: $9.5K → $38K / month targets
+    desc: Q4 new-effect targets, October to December, in money.
+  - icon: Sparkles
+    title: 13 Claude skills in the pool
+    desc: Wrote 6 and vetted 7; every automator uses them.
+  - icon: UserCheck
+    title: 4th automator hired
+    desc: 'Paid test week on a real task: CRM dataset, 40-case blind test, PR reviews.'
+- title: Hiring for AI automation?
+  type: callout
+  body: I find where a business loses money, price the fix, build it and prove the effect in numbers.
+  cta: Contact me
+---

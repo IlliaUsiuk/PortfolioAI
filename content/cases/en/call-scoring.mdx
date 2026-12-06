@@ -1,0 +1,73 @@
+---
+slug: call-scoring
+title: AI Scoring of Sales Calls, Rebuilt Around the QA Standard
+description: I took over a live system that scores about 1,000 cold calls a week with Claude. It agreed with QA, but only because QA confirmed the AI. I rebuilt it so it fails calls for the reasons the head of QA would.
+metric: 12 of 12 head-of-QA red flags now caught
+tools:
+- Claude Sonnet
+- Node.js
+- PostgreSQL
+- Railway
+- CRM SQL
+icon: PhoneCall
+status: active
+kind: full
+role: 'Automator: took over the live system, checked the migration, built and audited v2.'
+period: Nov 2026, validated, rollout pending QA acceptance
+readTime: 3
+highlights:
+- value: 12 / 12
+  label: head-of-QA red flags now fail
+- value: 144 / 149
+  label: QA failures caught on a 309-call week
+- value: ~$0.05
+  label: per scored call
+sections:
+- title: The problem
+  type: before
+  body: The head of QA sent 7 bad calls; in 6, both the AI and QA scored 100%. Of 149 QA failures, 141 came from the AI; QA found 8 alone.
+  screenshot: /cases/call-scoring/ai-problem.webp
+- title: How I found it
+  type: text
+  body: 'First I proved the migration broke nothing: 95.3% agreement on 448 checks. I wrote the head of QA''s standard and built a 1,890-call test set. Prompt patching failed: a 30-patch prompt lost 39 old catches.'
+  screenshot: /cases/call-scoring/ai-found.webp
+- title: What I built
+  type: process
+  screenshot: /cases/call-scoring/ai-pipeline.webp
+  steps:
+  - step: 1
+    label: Call 1 unchanged from v1
+    desc: A test asserts it, so untouched checks cannot drift.
+  - step: 2
+    label: Call 2 returns quoted facts
+    desc: 'Temperature 0: last objection, benefit quotes, decision-maker attempt, next step.'
+  - step: 3
+    label: Code rules decide 6 checks
+    desc: Each failed check shows the rule and the quote behind it.
+  - step: 4
+    label: Quotes are verified
+    desc: Valid only if 80% of its words match the transcript in order.
+  - step: 5
+    label: Rollback is one switch
+    desc: Every scored row is stamped with its rubric version.
+- title: Result
+  type: cards
+  screenshot: /cases/call-scoring/ai-result.webp
+  items:
+  - icon: Target
+    title: 12 of 12 red flags caught
+    desc: Every head-of-QA point now fails; 0 untouched checks changed versus v1.
+  - icon: CheckCircle
+    title: 144 of 149 QA failures caught
+    desc: 'On a full 309-call week rated by QA (the old version: 141).'
+  - icon: Gauge
+    title: 97.3% run-to-run agreement
+    desc: Up from 94.6%; about $0.05 per call, ≈ $50 a week at full volume.
+  - icon: Microscope
+    title: 486 rule changes audited
+    desc: 72% confirmed against transcripts, the rest in a fix list; live after QA accepts.
+- title: Hiring for AI automation?
+  type: callout
+  body: I find where a business loses money, price the fix, build it and prove the effect in numbers.
+  cta: Contact me
+---

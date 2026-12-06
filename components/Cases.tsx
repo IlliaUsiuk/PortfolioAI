@@ -16,6 +16,7 @@ interface ActiveCase {
   tools: string[]
   icon: string
   status: 'active' | 'locked'
+  kind?: 'full' | 'mini'
   highlights?: Array<{ value: string; label: string }>
 }
 
@@ -35,47 +36,50 @@ const fadeUp: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0, 0, 0.2, 1] as [number, number, number, number] } },
 }
 
+/* Order inside each list = order on the page. Missing slugs are skipped. */
 const GROUPS = [
-  { key: 'product',       slugs: ['forge'] },
-  { key: 'content',       slugs: ['ai-media-content', 'news-digest'] },
-  { key: 'communication', slugs: ['email-assistant', 'support-chatbot'] },
-  { key: 'knowledge',     slugs: ['rag-chat'] },
+  {
+    key: 'lead',
+    full: ['facebook-accounts', 'yelp-leads', 'google-business', 'automation-team'],
+    mini: ['hr-dashboard', 'analytics-platform'],
+  },
+  {
+    key: 'automator',
+    full: ['call-scoring', 'sales-forecast', 'sales-norms', 'dialog-export', 'automation-dashboard'],
+    mini: ['qa-insights', 'b2b-am-dashboard', 'cold-email', 'claude-skills', 'hr-bot', 'security-audit'],
+  },
+  {
+    key: 'personal',
+    full: ['ai-media-content', 'denver-transfers'],
+    mini: [],
+  },
 ] as const
 
-/* ─── Active card ──────────────────────────────────────────────────────────── */
-function ActiveCard({ c, featured }: { c: ActiveCase; featured?: boolean }) {
+/* ─── Full case card ───────────────────────────────────────────────────────── */
+function FullCard({ c }: { c: ActiveCase }) {
   const IconComp = getIcon(c.icon)
-
   return (
     <a
       href={`/cases/${c.slug}`}
-      className={[
-        'group flex flex-col justify-between rounded-md bg-bg-secondary border border-border-default',
-        'hover:border-border-active transition-[border-color] duration-200',
-        featured ? 'min-h-[260px] p-8' : 'min-h-[220px] p-6',
-      ].join(' ')}
+      className="group flex flex-col justify-between bg-bg-secondary rounded-md border border-border-default hover:border-border-active transition-[border-color] duration-200 min-h-[240px] p-6"
     >
       <IconComp size={28} className="text-text-secondary" />
-
       <div>
         <h3 className="font-semibold text-text-primary text-base mt-4 mb-1">{c.title}</h3>
         <p className="text-text-secondary text-sm line-clamp-2">{c.description}</p>
       </div>
-
       <div className="mt-4">
         {c.highlights && c.highlights.length > 0 ? (
-          <div className={['grid gap-3 mb-4', featured ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2'].join(' ')}>
-            {c.highlights.slice(0, featured ? 3 : 2).map((h) => (
-              <div key={h.value}>
-                <p className={['font-bold text-accent leading-none', featured ? 'text-xl' : 'text-base'].join(' ')}>{h.value}</p>
+          <div className="grid gap-3 mb-4 grid-cols-2">
+            {c.highlights.slice(0, 2).map((h) => (
+              <div key={h.value + h.label}>
+                <p className="font-bold text-accent leading-none text-base">{h.value}</p>
                 <p className="text-text-secondary text-xs mt-1 leading-tight">{h.label}</p>
               </div>
             ))}
           </div>
         ) : (
-          <p className={['font-bold text-accent mb-4', featured ? 'text-2xl' : 'text-lg'].join(' ')}>
-            {c.metric}
-          </p>
+          <p className="font-bold text-accent mb-4 text-lg">{c.metric}</p>
         )}
         <div className="flex flex-wrap gap-1.5">
           {c.tools.slice(0, 4).map((tool) => (
@@ -89,12 +93,35 @@ function ActiveCard({ c, featured }: { c: ActiveCase; featured?: boolean }) {
   )
 }
 
-/* ─── Group label ──────────────────────────────────────────────────────────── */
-function GroupLabel({ label }: { label: string }) {
+/* ─── Mini case card ───────────────────────────────────────────────────────── */
+function MiniCard({ c }: { c: ActiveCase }) {
+  const IconComp = getIcon(c.icon)
   return (
-    <div className="flex items-center gap-3 mb-4">
-      <span className="text-xs font-medium tracking-widest uppercase text-text-disabled">{label}</span>
-      <div className="flex-1 h-px bg-border-default" />
+    <a
+      href={`/cases/${c.slug}`}
+      className="group flex gap-4 items-start bg-bg-secondary rounded-md border border-border-default hover:border-border-active transition-[border-color] duration-200 p-5"
+    >
+      <div className="flex-shrink-0 w-9 h-9 rounded-md bg-accent/10 flex items-center justify-center">
+        <IconComp size={18} className="text-accent" />
+      </div>
+      <div className="min-w-0">
+        <h3 className="font-semibold text-text-primary text-sm mb-1">{c.title}</h3>
+        <p className="text-accent text-sm font-semibold mb-1 leading-snug">{c.metric}</p>
+        <p className="text-text-secondary text-xs line-clamp-2">{c.description}</p>
+      </div>
+    </a>
+  )
+}
+
+/* ─── Group label ──────────────────────────────────────────────────────────── */
+function GroupLabel({ label, intro }: { label: string; intro?: string }) {
+  return (
+    <div className="mb-5">
+      <div className="flex items-center gap-3">
+        <span className="text-xs font-medium tracking-widest uppercase text-text-disabled">{label}</span>
+        <div className="flex-1 h-px bg-border-default" />
+      </div>
+      {intro && <p className="text-text-secondary text-sm mt-2 max-w-3xl">{intro}</p>}
     </div>
   )
 }
@@ -106,6 +133,7 @@ export default function Cases({ activeCasesEn, activeCasesUk }: Props) {
   const activeCases = lang === 'UA' ? activeCasesUk : activeCasesEn
 
   const bySlug = Object.fromEntries(activeCases.map(c => [c.slug, c]))
+  const pick = (slugs: readonly string[]) => slugs.map(s => bySlug[s]).filter(Boolean)
 
   return (
     <section id="cases" className="py-16 md:py-24 px-4 md:px-6">
@@ -118,7 +146,7 @@ export default function Cases({ activeCasesEn, activeCasesUk }: Props) {
           className="mb-12"
         >
           <h2 className="text-text-primary font-semibold text-2xl md:text-3xl">{tr.heading}</h2>
-          <p className="text-text-secondary text-sm mt-2">Real problems. Real automations. Real results.</p>
+          <p className="text-text-secondary text-sm mt-2">{tr.sub}</p>
         </motion.div>
 
         <motion.div
@@ -126,28 +154,30 @@ export default function Cases({ activeCasesEn, activeCasesUk }: Props) {
           whileInView="visible"
           viewport={{ once: true, amount: 0.05 }}
           variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.07 } } } as Variants}
-          className="flex flex-col gap-10"
+          className="flex flex-col gap-14"
         >
-          {GROUPS.map(({ key, slugs }) => {
-            const cases = slugs.map(s => bySlug[s]).filter(Boolean)
-            if (cases.length === 0) return null
-            const isFeatured = key === 'product'
+          {GROUPS.map(({ key, full, mini }) => {
+            const fullCases = pick(full)
+            const miniCases = pick(mini)
+            if (fullCases.length + miniCases.length === 0) return null
+            const group = tr.groups[key]
 
             return (
               <motion.div key={key} variants={fadeUp}>
-                <GroupLabel label={tr.groups[key]} />
-                <div className={[
-                  'grid gap-5',
-                  isFeatured ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2',
-                ].join(' ')}>
-                  {cases.map(c => (
-                    <ActiveCard key={c.slug} c={c} featured={isFeatured} />
-                  ))}
-                </div>
+                <GroupLabel label={group.label} intro={group.intro} />
+                {fullCases.length > 0 && (
+                  <div className="grid gap-5 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
+                    {fullCases.map(c => <FullCard key={c.slug} c={c} />)}
+                  </div>
+                )}
+                {miniCases.length > 0 && (
+                  <div className={['grid gap-3 grid-cols-1 md:grid-cols-2 xl:grid-cols-3', fullCases.length > 0 ? 'mt-5' : ''].join(' ')}>
+                    {miniCases.map(c => <MiniCard key={c.slug} c={c} />)}
+                  </div>
+                )}
               </motion.div>
             )
           })}
-
         </motion.div>
       </div>
     </section>
