@@ -65,7 +65,7 @@ function FullCard({ c }: { c: ActiveCase }) {
     >
       <IconComp size={28} className="text-text-secondary" />
       <div>
-        <h3 className="font-semibold text-text-primary text-base mt-4 mb-1">{c.title}</h3>
+        <h3 className="font-semibold text-text-primary mt-4 mb-1 text-base">{c.title}</h3>
         <p className="text-text-secondary text-sm line-clamp-2">{c.description}</p>
       </div>
       <div className="mt-4">

@@ -15,8 +15,8 @@ export default function Hero() {
   const { lang } = useLang()
   const tr = t[lang].hero
 
-  const handleAudit = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+  const scrollIntoView = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
@@ -84,7 +84,7 @@ export default function Hero() {
         >
           <MagneticButton>
             <button
-              onClick={handleAudit}
+              onClick={() => scrollIntoView('cases')}
               className="inline-flex items-center h-11 px-7 rounded-md bg-accent text-white text-sm font-medium hover:bg-[#5B3EEF] transition-colors duration-200"
             >
               {tr.cta_primary}
@@ -92,16 +92,12 @@ export default function Hero() {
           </MagneticButton>
 
           <MagneticButton>
-            <a
-              href="#cases"
-              onClick={(e) => {
-                e.preventDefault()
-                document.getElementById('cases')?.scrollIntoView({ behavior: 'smooth' })
-              }}
+            <button
+              onClick={() => scrollIntoView('contact')}
               className="inline-flex items-center h-11 px-7 rounded-md border border-border-active text-text-primary text-sm font-medium hover:bg-white/5 hover:border-[#4a4a70] transition-[background,border-color] duration-200"
             >
               {tr.cta_secondary}
-            </a>
+            </button>
           </MagneticButton>
         </motion.div>
 

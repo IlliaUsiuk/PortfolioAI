@@ -18,6 +18,15 @@ export const t = {
         { value: '3+', label: 'Years in design and AI' },
       ],
     },
+    best_fit: {
+      heading: 'Best fit if you need',
+      items: [
+        'AI workflows that replace repetitive operations',
+        'LLM features integrated into your existing product',
+        'Fast prototypes that turn into team-used systems',
+        'Someone who understands both UX and AI engineering',
+      ],
+    },
     cases: {
       heading: 'Cases',
       sub: 'Each case: how it was before, how we found and measured it, what was built, what changed.',
@@ -29,10 +38,10 @@ export const t = {
       },
     },
     contact: {
-      heading: 'Get in touch',
+      heading: 'Work together',
       sub: "Open to AI automation roles. I find where a business loses time and money, automate it and show the result in numbers.",
-      social_linkedin: 'Best for professional intro',
-      social_telegram: 'Fast async comms',
+      social_linkedin: 'Best for professional intro or hiring',
+      social_telegram: 'Fast async — usually reply same day',
       label_name: 'Name',
       label_email: 'Email',
       label_message: 'Message',
@@ -96,7 +105,7 @@ export const t = {
           role: 'Web Designer',
           company: 'Reima',
           period: 'May 2023 – May 2024',
-          desc: 'Designed and delivered a new e-commerce experience for a seasonal market launch. Took responsibility for UX structure, visual design, and execution coordination, helping the team launch on time despite a tight deadline.',
+          desc: 'Designed and delivered a new e-commerce experience for a seasonal market launch. Owned UX structure and visual design, and took on project management: sourcing people, distributing tasks and coordinating execution. The team launched on time despite a tight deadline.',
         },
       ],
       principles: [
@@ -132,6 +141,15 @@ export const t = {
         { value: '3+', label: 'Роки в дизайні та AI' },
       ],
     },
+    best_fit: {
+      heading: 'Підійду якщо потрібно',
+      items: [
+        'AI воркфлоу що замінюють ручні операції',
+        'LLM функції інтегровані в існуючий продукт',
+        'Швидкі прототипи що стають реальними системами',
+        'Хтось хто розуміє і UX і AI інжиніринг',
+      ],
+    },
     cases: {
       heading: 'Кейси',
       sub: 'Кожен кейс: як було, як знайшли і заміряли, що зробили, що змінилось.',
@@ -143,10 +161,10 @@ export const t = {
       },
     },
     contact: {
-      heading: "Зв'яжіться зі мною",
+      heading: 'Працюємо разом',
       sub: 'Відкритий до ролей в AI-автоматизації. Знаходжу, де бізнес втрачає час і гроші, автоматизую і показую результат у цифрах.',
-      social_linkedin: 'Найкраще для знайомства',
-      social_telegram: 'Швидкий асинхронний зв\'язок',
+      social_linkedin: 'Найкраще для знайомства або hiring',
+      social_telegram: 'Швидко — зазвичай відповідаю в той же день',
       label_name: "Ім'я",
       label_email: 'Email',
       label_message: 'Повідомлення',
@@ -210,7 +228,7 @@ export const t = {
           role: 'Web Designer',
           company: 'Reima',
           period: 'Трав 2023 – Трав 2024',
-          desc: 'Спроектував і здав новий e-commerce досвід для виходу на ринок із жорстким сезонним дедлайном. Відповідав за UX-структуру, візуальний дизайн і координацію виконання, і команда вклалась у дедлайн попри стислі терміни.',
+          desc: 'Спроектував і здав новий e-commerce досвід для виходу на ринок із жорстким сезонним дедлайном. Відповідав за UX-структуру й візуальний дизайн, а також брав на себе функції проджект-менеджера: підбирав людей, розподіляв задачі, координував виконання. Команда вклалась у дедлайн попри стислі терміни.',
         },
       ],
       principles: [

@@ -252,8 +252,8 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
                           ))}
                         </div>
                         {section.screenshot && (
-                          <div className="rounded-lg overflow-hidden border border-border-default">
-                            <img src={section.screenshot} alt={section.title} className="w-full h-auto block" />
+                          <div className="rounded-lg overflow-hidden border border-border-default" style={{ minHeight: '200px' }}>
+                            <img src={section.screenshot} alt={section.title} className="w-full h-auto block" loading="lazy" />
                           </div>
                         )}
                       </div>
@@ -280,7 +280,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
                     {section.type === 'callout' && (
                       <div className="rounded-md border border-accent/30 bg-accent/5 overflow-hidden">
                         {section.screenshot && (
-                          <img src={section.screenshot} alt={section.title} className="w-full h-auto block" />
+                          <img src={section.screenshot} alt={section.title} className="w-full h-auto block" loading="lazy" />
                         )}
                         <div className="p-6 flex flex-col sm:flex-row sm:items-center gap-4">
                           <div className="flex-1">
